@@ -25,7 +25,7 @@ seaborn==0.13.2
 pandas==2.3.3
 
 # Optional (uncomment only if your repo includes 3D mesh export or 2D baselines)
-# trimesh==4.12.2
-# numpy-stl==3.2.0
-# segmentation_models_pytorch==0.6.0
-# timm==1.0.31
+trimesh==4.12.2
+numpy-stl==3.2.0
+segmentation_models_pytorch==0.6.0
+timm==1.0.31

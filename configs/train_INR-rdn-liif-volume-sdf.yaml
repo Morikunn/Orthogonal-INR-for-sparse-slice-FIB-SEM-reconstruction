@@ -1,0 +1,68 @@
+seed: 10
+batch_size: 32
+sample_q: 2304
+num_pt: 7
+inp_size: 48
+queue_size: 320
+
+
+downsample_scale: &scale 4
+
+train_dataset1: 
+  dataset: 
+    name: paired-orthogonal-sdf-volume
+    args:
+      lr_path:  data/split_80_20_dataset/train/inputs 
+      hr_path: data/split_80_20_dataset/train/sem 
+      sdf_path: data/split_80_20_dataset/train/sdf/train_sdf_float32_bridge 
+      repeat: 1 
+      max_sdf: 1000
+      scale_z: 4
+  wrapper: 
+    name: sr-gaussian-paired
+    args:
+      inp_size: 48 
+      sample_q: 9216 
+      augment: true 
+      scale: *scale 
+
+
+optimizer: 
+  name: adam
+  args:
+   lr: 3.e-4 
+
+multi_step_lr: 
+  milestones: [100, 200, 300, 400, 500, 600, 700, 800] 
+  gamma: 0.5
+
+epoch_max: 300 
+epoch_save: 50 
+
+model: 
+  name: models
+  args: {}
+  SR: 
+    name: liif
+    args:
+      encoder_spec:   
+        name: rdn
+        args:
+          no_upsampling: true
+      imnet_spec: 
+        name: mlp_cascade_v2 
+        args:
+          out_dim: 2
+          hidden_list: [256, 256, 256, 256]
+  degrade: 
+    name: simsiam
+    args:
+      dim: 256
+  path: checkpoint/degrade_z/epoch-best.pth 
+
+
+
+
+
+  
+  

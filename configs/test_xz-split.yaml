@@ -1,0 +1,32 @@
+batch_size: 8
+
+test_dataset:
+  dataset:
+    name: image-test
+    args: 
+      root_path: data/split_80_20_dataset/test/inputs/2h_sem_input_60.tif 
+      direction: xz
+      scale: 4
+      
+
+model:
+  name: models
+  args: {}
+  SR:
+    name: liif
+    args:
+      encoder_spec:
+        name: rdn
+        args:
+          no_upsampling: true
+      imnet_spec:
+        name: mlp_cascade_v2 
+        args:
+          out_dim: 1
+          hidden_list: [256, 256, 256, 256]
+  degrade:
+    name: simsiam
+    args:
+      dim: 256
+  path: checkpoint/degrade_z/epoch-best.pth 
+  

@@ -1,0 +1,69 @@
+seed: 10
+batch_size: 32
+sample_q: 2304
+num_pt: 7
+inp_size: 48
+queue_size: 320
+
+
+downsample_scale: &scale 8
+
+train_dataset1: # data set setting.
+  dataset: # the module responsible for loading image.
+    name: paired-orthogonal-sdf-volume
+    args:
+      lr_path: data/SEM_data/train_inputs_8 
+      hr_path: data/SEM_data/gt_15_folder 
+      sdf_path: data/SEM_data/gt_15_folder  
+      repeat: 1 # images in dataset will be loaded 10 times.
+      max_sdf: 1000
+      scale_z: 8
+  wrapper: # the module responsible for preprocessing image.
+    name: sr-gaussian-artificial-ablation
+    args:
+      inp_size: 48 
+      sample_q: 9216 
+      augment: true # data augment.
+      scale: *scale # reconstruction factor.
+
+
+optimizer: # optimizer setting
+  name: adam
+  args:
+   lr: 3.e-4 
+
+multi_step_lr: # update strategy of learning rate for training.
+  milestones: [100, 200, 300, 400, 500, 600, 700, 800] 
+  gamma: 0.5
+
+epoch_max: 100 # number of training epoch.
+epoch_save: 50 # epoch interval for saving checkpoints.
+
+model: # model setting
+  name: models
+  args: {}
+  SR: # inr model setting
+    name: liif
+    args:
+      encoder_spec:   # feature extractor.
+        name: rdn
+        args:
+          no_upsampling: true
+      imnet_spec: # implicit degradation predictor.
+        name: mlp_nerf_style 
+        args:
+          out_dim: 1
+          hidden_list: [256, 256, 256, 256, 256, 256, 256, 256] 
+          skip_layer: 4
+  degrade: # degradation predictor model setting.
+    name: simsiam
+    args:
+      dim: 256
+  path: checkpoint/degrade_z/epoch-best.pth 
+
+
+
+
+
+  
+  

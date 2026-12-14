@@ -1,0 +1,42 @@
+seed: 1
+inp_size: 48
+batch_size: 64 # Make sure this is > 1
+epoch_max:  300
+epoch_save: 50
+queue_size: 2048
+
+blur:
+  # Degradation specifications
+  noise: 0.0
+
+fixed_downsample_scale: true
+downsample_scale: 4
+
+
+train_dataset1:
+  dataset:
+    name: orthogonal-lr-volume
+    args:
+      root_path: data/gt_15_folder 
+      repeat: 1
+  wrapper:
+    name: physical-degrade
+    args:
+      inp_size: 96 
+      augment: true
+
+
+optimizer:
+  name: adam
+  args:
+   lr: 0.001  
+   weight_decay: 0
+
+
+degrade:
+  name: simsiam
+  args:
+    dim: 256
+    pred_dim: 512
+
+

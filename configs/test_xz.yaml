@@ -1,0 +1,34 @@
+batch_size: 8
+
+test_dataset:
+  dataset:
+    name: image-test-phased 
+    args: 
+      root_path: data/30min_test/input_60_offset2.tif #data/test_inputs/sample2_sem_input.tif #data/SEM_data/10nm_test/input_60_offset2.tif #data/Energy-LYL-Uncompress-input.tif       
+      direction: xz
+      scale: 4
+      phase: 2            
+      mimic_artificial: true  
+
+model:
+  name: models
+  args: {}
+  SR:
+    name: liif
+    args:
+      encoder_spec:
+        name: rdn
+        args:
+          no_upsampling: true
+      imnet_spec:
+        name: mlp_nerf_style 
+        args:
+          out_dim: 1
+          hidden_list: [256, 256, 256, 256, 256, 256, 256, 256] 
+          skip_layer: 4
+  degrade:
+    name: simsiam
+    args:
+      dim: 256
+  path: checkpoint/degrade_z/epoch-best.pth 
+  

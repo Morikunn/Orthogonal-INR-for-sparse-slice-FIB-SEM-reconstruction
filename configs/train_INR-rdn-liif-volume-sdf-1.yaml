@@ -1,0 +1,68 @@
+seed: 10
+batch_size: 32
+sample_q: 2304
+num_pt: 7
+inp_size: 48
+queue_size: 320
+
+
+downsample_scale: &scale 1
+
+train_dataset1: # data set setting.
+  dataset: # the module responsible for loading image.
+    name: paired-orthogonal-sdf-volume
+    args:
+      lr_path:  data/split_80_20_dataset/train/sem 
+      hr_path: data/split_80_20_dataset/train/sem 
+      sdf_path: data/split_80_20_dataset/train/sdf/train_sdf_float32_bridge 
+      repeat: 1 
+      max_sdf: 1000
+      scale_z: 1
+  wrapper: # the module responsible for preprocessing image.
+    name: sr-gaussian-paired
+    args:
+      inp_size: 40 
+      sample_q: 6400 
+      augment: true 
+      scale: *scale 
+
+
+optimizer: # optimizer setting
+  name: adam
+  args:
+   lr: 3.e-4 
+
+multi_step_lr: # update strategy of learning rate for training.
+  milestones: [100, 200, 300, 400, 500, 600, 700, 800] 
+  gamma: 0.5
+
+epoch_max: 300 
+epoch_save: 50 
+
+model: # model setting
+  name: models
+  args: {}
+  SR: # inr model setting
+    name: liif
+    args:
+      encoder_spec:   # feature extractor.
+        name: rdn
+        args:
+          no_upsampling: true
+      imnet_spec: # implicit degradation predictor.
+        name: mlp_cascade_v2 
+        args:
+          out_dim: 2
+          hidden_list: [256, 256, 256, 256]
+  degrade: # degradation predictor model setting.
+    name: simsiam
+    args:
+      dim: 256
+  path: checkpoint/degrade_z/epoch-best.pth 
+
+
+
+
+
+  
+  

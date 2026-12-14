@@ -46,7 +46,7 @@ We present an **orthogonal implicit neural representation (INR)** framework cent
 All training, inference, and quantitative evaluations in this study were conducted in the following environment:
 * **OS:** Linux (Ubuntu 22.04)
 * **GPU:** NVIDIA H100 (80 GB)
-* **Python / Framework:** Python 3.10, PyTorch 2.x (CUDA 11.8 / 12.x)  <!-- 请替换为你的实际版本号 -->
+* **Python / Framework:** Python 3.10, PyTorch 2.5.1 (CUDA 12.1)
 
 *(Note: Minimum hardware requirements have not been systematically benchmarked. Because Stage II performs coordinate-wise querying, inference can be run in chunks on GPUs with smaller memory footprints.)*
 
@@ -62,9 +62,8 @@ cd REPO_NAME
 conda create -n ortho_inr python=3.10 -y
 conda activate ortho_inr
 
-# 3. Install PyTorch matching your local CUDA driver
-# (Refer to [https://pytorch.org/get-started/locally/](https://pytorch.org/get-started/locally/) if using a different CUDA version)
-pip install torch torchvision --index-url [https://download.pytorch.org/whl/cu118](https://download.pytorch.org/whl/cu118)
+# 3. Install PyTorch with CUDA 12.1 (adjust cu121 if using a different CUDA driver)
+pip install torch==2.5.1 torchvision==0.20.1 --index-url [https://download.pytorch.org/whl/cu121](https://download.pytorch.org/whl/cu121)
 
 # 4. Install remaining dependencies
 pip install -r requirements.txt

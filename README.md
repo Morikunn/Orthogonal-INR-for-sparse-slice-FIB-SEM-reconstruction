@@ -23,8 +23,8 @@ We present an **orthogonal implicit neural representation (INR)** framework cent
 ```text
 ├── configs/                                             # YAML configs for Stage I, Stage II training, and XZ/YZ inference
 │   ├── degradation_physical.yaml                        # Stage I self-supervised orthogonal feature learning
-│   ├── train_INR-rdn-liif-volume-sdf-synthetic.yaml     # Stage II primary SEM reconstruction training (4x)
-│   ├── train_INR-rdn-liif-volume-sdf-synthetic-8.yaml   # Stage II primary SEM reconstruction training (8x)
+│   ├── train_INR-rdn-liif-volume-sdf-recon.yaml         # Stage II primary SEM reconstruction training (4x)
+│   ├── train_INR-rdn-liif-volume-sdf-recon-8.yaml       # Stage II primary SEM reconstruction training (8x)
 │   ├── train_INR-rdn-liif-volume-sdf-1.yaml             # Stage II downstream SDF segmentation training (1x)
 │   ├── train_INR-rdn-liif-volume-sdf.yaml               # Stage II downstream SDF segmentation training (4x)
 │   ├── test_xz.yaml / test_yz.yaml                      # 4x sparse-slice reconstruction inference (XZ / YZ planes)
@@ -128,11 +128,11 @@ python train_stage1_ortho.py \
 
 # Stage II (Primary): Sparse-slice 3D SEM micrograph reconstruction (4x & 8x)
 python train_INR_recon.py \
-    --config configs/train_INR-rdn-liif-volume-sdf-synthetic.yaml \
+    --config configs/train_INR-rdn-liif-volume-sdf-recon.yaml \
     --savedir checkpoint/INR-z-
 
 python train_INR_recon.py \
-    --config configs/train_INR-rdn-liif-volume-sdf-synthetic-8.yaml \
+    --config configs/train_INR-rdn-liif-volume-sdf-recon-8.yaml \
     --savedir checkpoint/INR-z-8
 
 # Stage II (Downstream): Continuous 3D SDF segmentation (1x & 4x)

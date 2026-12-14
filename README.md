@@ -1,2 +1,2 @@
-# EM2NA
-##复现版本
+# Orthogonal INR for sparse-slice FIB-SEM reconstruction
+##1.

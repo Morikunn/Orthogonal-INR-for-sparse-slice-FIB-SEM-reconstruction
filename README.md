@@ -42,25 +42,32 @@ We present an **orthogonal implicit neural representation (INR)** framework cent
 
 ## Environment Installation
 
-### Hardware Requirements
-* **OS:** Linux (tested on Ubuntu 22.04)
-* **GPU:** NVIDIA GPU with $\ge 24\mathrm{\ GB}$ VRAM recommended for full-volume training (inference runs comfortably on $\ge 8\mathrm{\ GB}$ VRAM via chunked coordinate querying)
+### Tested Environment
+All training, inference, and quantitative evaluations in this study were conducted in the following environment:
+* **OS:** Linux (Ubuntu 22.04)
+* **GPU:** NVIDIA H100 (80 GB)
+* **Python / Framework:** Python 3.10, PyTorch 2.x (CUDA 11.8 / 12.x)  <!-- 请替换为你的实际版本号 -->
+
+*(Note: Minimum hardware requirements have not been systematically benchmarked. Because Stage II performs coordinate-wise querying, inference can be run in chunks on GPUs with smaller memory footprints.)*
 
 ### Conda Setup
+This codebase is built upon the environment configuration of [vEMINR](https://doi.org/10.1002/advs.202511922), with additional dependencies for perceptual metrics (`lpips`, `piq`) and 3D porous media quantification (`porespy`, `scikit-image`).
+
 ```bash
 # 1. Clone the repository
 git clone [https://github.com/USERNAME/REPO_NAME.git](https://github.com/USERNAME/REPO_NAME.git)
 cd REPO_NAME
 
-# 2. Create and activate Conda environment
+# 2. Create and activate a fresh Conda environment
 conda create -n ortho_inr python=3.10 -y
 conda activate ortho_inr
 
-# 3. Install PyTorch (adjust CUDA version according to your driver)
+# 3. Install PyTorch matching your local CUDA driver
+# (Refer to [https://pytorch.org/get-started/locally/](https://pytorch.org/get-started/locally/) if using a different CUDA version)
 pip install torch torchvision --index-url [https://download.pytorch.org/whl/cu118](https://download.pytorch.org/whl/cu118)
 
-# 4. Install scientific imaging, CV metrics, and 3D porous media analysis packages
-pip install tifffile numpy scipy scikit-image porespy lpips piq matplotlib seaborn tqdm pyyaml
+# 4. Install remaining dependencies
+pip install -r requirements.txt
 ```
 
 ---

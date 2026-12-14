@@ -8,8 +8,8 @@ mkdir -p $OUTPUT_DIR
 #python test.py --model_weight checkpoint/INR-z-/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_xz.yaml
 #python test.py --model_weight checkpoint/INR-z-/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_yz.yaml
 
-#python test-sdf.py --model_weight checkpoint/INR-z-8/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_xz-8.yaml
-#python test-sdf.py --model_weight checkpoint/INR-z-8/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_yz-8.yaml
+#python test.py --model_weight checkpoint/INR-z-8/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_xz-8.yaml
+#python test.py --model_weight checkpoint/INR-z-8/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_yz-8.yaml
 
 python test-sdf.py --model_weight checkpoint/INR-sdf-split-4-300/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_xz-split.yaml --save_mask --save_sdf
 python test-sdf.py --model_weight checkpoint/INR-sdf-split-4-300/epoch-last.pth --save $OUTPUT_DIR --test_config configs/test_yz-split.yaml --save_mask --save_sdf

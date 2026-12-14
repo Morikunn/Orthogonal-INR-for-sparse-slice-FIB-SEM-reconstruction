@@ -21,21 +21,32 @@ We present an **orthogonal implicit neural representation (INR)** framework cent
 ## Repository Structure
 
 ```text
-├── configs/                        # Hyperparameter & dataset YAML configurations
-├── data_prep/
-│   ├── generate_anisotropic_sdf.py # 8:2 axial split & anisotropic 3D EDT SDF generation (10x10x15 nm³)
-│   └── simulate_sparse_stack.py    # Axial subsampling (4x / 8x) and degradation simulation
-├── models/
-│   ├── encoder.py                  # Shared orthogonal feature encoder E_phi & predictor P_psi
-│   └── inr_decoder.py              # Coordinate-conditioned MLPs (SEM Image INR & Geometry SDF-INR)
-├── train_stage1_ssl.py             # Stage I self-supervised orthogonal pre-training
-├── train_stage2_recon.py           # Stage II primary SEM micrograph reconstruction training
-├── train_stage2_sdf.py             # Stage II downstream continuous 3D SDF segmentation training
-├── infer_volume.py                 # Whole-volume coordinate querying & zero-level-set extraction
-├── eval_cv_metrics.py              # PSNR, MAE, FSIM, LPIPS, and slice-wise IoU/Recall/Precision
-├── eval_materials_3d.py            # 3D porosity, anisotropic Marching Cubes SSA, and PoreSpy PSD
-├── requirements.txt                # Python dependencies
-└── LICENSE                         # MIT License
+├── configs/                                   # YAML configs for degradation, training, and XZ/YZ inference
+│   ├── degradation_physical.yaml              # Stage I self-supervised orthogonal feature learning config
+│   ├── train_INR-rdn-liif-volume-sdf.yaml     # Stage II SDF segmentation training (4x axial sparsity)
+│   ├── train_INR-rdn-liif-volume-sdf-1.yaml   # Stage II SDF segmentation training (1x full resolution)
+│   ├── train_INR-rdn-liif-volume-sdf-synthetic.yaml    # Stage II reconstruction training (4x) <!-- 请确认 -->
+│   ├── train_INR-rdn-liif-volume-sdf-synthetic-8.yaml  # Stage II reconstruction training (8x) <!-- 请确认 -->
+│   ├── test_xz.yaml / test_yz.yaml            # 4x sparse-slice reconstruction inference (XZ / YZ planes)
+│   ├── test_xz-8.yaml / test_yz-8.yaml        # 8x sparse-slice reconstruction inference (XZ / YZ planes)
+│   ├── test_xz-split.yaml / test_yz-split.yaml         # 4x downstream SDF segmentation inference (XZ / YZ)
+│   └── test_xz-split-1.yaml / test_yz-split-1.yaml     # 1x downstream SDF segmentation inference (XZ / YZ)
+├── datasets/                                  # Dataset loaders, orthogonal slicing, and axial degradation
+│   ├── datasets.py, image_folder.py, wrappers.py, degrade.py, queue.py
+├── models/                                    # Network architectures
+│   ├── simsiam.py                             # Stage I self-supervised Siamese feature extractor (E_phi, P_psi)
+│   ├── rdn.py, liif.py, mlp.py                # Orthogonal encoder & coordinate-conditioned INR decoders
+│   └── controller.py, models.py               # Model registry and training controller
+├── train_degrade.py / train_degrade-sdf.py    # Stage I pre-training scripts (reconstruction / SDF branch)
+├── train_INR.py                               # Stage II primary SEM micrograph reconstruction training
+├── train_INR_sdf.py                           # Stage II downstream continuous 3D SDF training
+├── train_INR_sdf-synthetic.py                 # Stage II synthetic-degradation / ablation training <!-- 请确认 -->
+├── test.py / test-sdf.py                      # Orthogonal plane (XZ / YZ) inference scripts
+├── mean.py / mean_sdf.py                      # Dual-plane (XZ + YZ) volume fusion & zero-level-set mask extraction
+├── train.sh / test.sh                         # One-click shell scripts for training and inference
+├── utils.py / show_utils.py                   # Common utilities and visualization helpers
+├── requirements.txt                           # Python dependencies
+└── LICENSE                                    # MIT License
 ```
 
 ---

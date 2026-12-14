@@ -65,8 +65,8 @@ This codebase is built upon the environment configuration of [vEMINR](https://do
 
 ```bash
 # 1. Clone the repository
-git clone [https://github.com/USERNAME/REPO_NAME.git](https://github.com/USERNAME/REPO_NAME.git)
-cd REPO_NAME
+git clone [https://github.com/Morikunn/Orthogonal-INR-for-sparse-slice-FIB-SEM-reconstruction.git](https://github.com/Morikunn/Orthogonal-INR-for-sparse-slice-FIB-SEM-reconstruction.git)
+cd Orthogonal-INR-for-sparse-slice-FIB-SEM-reconstruction
 
 # 2. Create and activate a fresh Conda environment
 conda create -n ortho_inr python=3.10 -y
@@ -101,8 +101,8 @@ checkpoint/
 ├── degrade_z/                 # Stage I self-supervised orthogonal encoder (E_phi)
 ├── INR-z-/                    # Stage II SEM Image INR (4x reconstruction, epoch-last.pth)
 ├── INR-z-8/                   # Stage II SEM Image INR (8x reconstruction, epoch-last.pth)
-├── INR-sdf-split-1-300/       # Stage II Geometry SDF-INR (1x segmentation, epoch-300.pth)
-└── INR-sdf-split-4-300/       # Stage II Geometry SDF-INR (4x segmentation, epoch-300.pth)
+├── INR-sdf-split-1-300/       # Stage II Geometry SDF-INR (1x segmentation, epoch-last.pth)
+└── INR-sdf-split-4-300/       # Stage II Geometry SDF-INR (4x segmentation, epoch-last.pth)
 ```
 
 | Checkpoint Folder | Stage / Task | Axial Scale | Notes |

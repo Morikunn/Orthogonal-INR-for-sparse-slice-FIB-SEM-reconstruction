@@ -4,7 +4,7 @@ test_dataset:
   dataset:
     name: image-test-phased
     args: 
-      root_path: data/Porous-BCFZY-Ceramic-Electrodes/Micrograph-Reconstruction/test/30 min sem_input_120.tif 
+      root_path: data/Porous-BCFZY-Ceramic-Electrodes/Micrograph-Reconstruction/test/30_min_sem_input_120.tif 
       direction: xz
       scale: 8
       phase: 4             

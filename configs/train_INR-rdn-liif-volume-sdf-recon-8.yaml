@@ -12,9 +12,9 @@ train_dataset1: # data set setting.
   dataset: # the module responsible for loading image.
     name: paired-orthogonal-sdf-volume
     args:
-      lr_path: data/SEM_data/train_inputs_8 
-      hr_path: data/SEM_data/gt_15_folder 
-      sdf_path: data/SEM_data/gt_15_folder  
+      lr_path: data/Porous-BCFZY-Ceramic-Electrodes/Micrograph-Reconstruction/train/train_input_8 
+      hr_path: data/Porous-BCFZY-Ceramic-Electrodes/Micrograph-Reconstruction/train/train_GT 
+      sdf_path: data/Porous-BCFZY-Ceramic-Electrodes/Micrograph-Reconstruction/train/train_GT # space hold  
       repeat: 1 # images in dataset will be loaded 10 times.
       max_sdf: 1000
       scale_z: 8

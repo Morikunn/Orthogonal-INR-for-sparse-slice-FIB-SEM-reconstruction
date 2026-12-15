@@ -17,7 +17,7 @@ train_dataset1:
   dataset:
     name: orthogonal-lr-volume
     args:
-      root_path: data/gt_15_folder 
+      root_path: data/Porous-BCFZY-Ceramic-Electrodes/Micrograph-Reconstruction/train/train_GT 
       repeat: 1
   wrapper:
     name: physical-degrade

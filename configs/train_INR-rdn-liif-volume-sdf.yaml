@@ -12,9 +12,9 @@ train_dataset1:
   dataset: 
     name: paired-orthogonal-sdf-volume
     args:
-      lr_path:  data/split_80_20_dataset/train/inputs 
-      hr_path: data/split_80_20_dataset/train/sem 
-      sdf_path: data/split_80_20_dataset/train/sdf/train_sdf_float32_bridge 
+      lr_path: data/Porous-BCFZY-Ceramic-Electrodes/Downstream-SDF-Segmentation/split_80_20_dataset/train/inputs 
+      hr_path: data/Porous-BCFZY-Ceramic-Electrodes/Downstream-SDF-Segmentation/split_80_20_dataset/train/sem 
+      sdf_path: data/Porous-BCFZY-Ceramic-Electrodes/Downstream-SDF-Segmentation/split_80_20_dataset/train/sdf/train_sdf_GT 
       repeat: 1 
       max_sdf: 1000
       scale_z: 4

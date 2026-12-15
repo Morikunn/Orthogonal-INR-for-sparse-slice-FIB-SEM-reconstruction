@@ -1,0 +1,41 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Large FIB-SEM datasets, checkpoints & outputs
+data/
+checkpoint/
+checkpoints/
+results/
+*.tif
+*.tiff
+*.pth
+*.pt
+*.ckpt
+*.npz
+*.npy
+*.h5
+
+# Logs & experiment tracking
+*.log
+logs/
+runs/
+wandb/
+tb_logs/
+
+# Notebooks, IDE & OS files
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

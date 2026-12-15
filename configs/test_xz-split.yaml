@@ -4,7 +4,7 @@ test_dataset:
   dataset:
     name: image-test
     args: 
-      root_path: data/split_80_20_dataset/test/inputs/2h_sem_input_60.tif 
+      root_path: data/Porous-BCFZY-Ceramic-Electrodes/Downstream-SDF-Segmentation/split_80_20_dataset/test/inputs/2h_sem_input_60.tif 
       direction: xz
       scale: 4
       

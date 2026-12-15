@@ -94,7 +94,7 @@ Before running training or inference, update the input volume paths in the corre
 
 ## Pre-trained Models
 
-Pre-trained model checkpoints are available under [**GitHub Releases (`v1.0.0`)**](https://github.com/Morikunn/Orthogonal-INR-for-sparse-slice-FIB-SEM-reconstruction/releases) *(or update tag name to match your release)*. Download and extract them into the `checkpoint/` directory so the layout matches below:
+Pre-trained model checkpoints are available under [**GitHub Releases (`v1.0.1`)**](https://github.com/Morikunn/Orthogonal-INR-for-sparse-slice-FIB-SEM-reconstruction/releases) *(or update tag name to match your release)*. Download and extract them into the `checkpoint/` directory so the layout matches below:
 
 ```text
 checkpoint/

@@ -186,14 +186,15 @@ python mean_sdf.py \
 
 ## Citation
 
-If you find this code or dataset useful in your research, please cite our paper:
+If you find this code, pre-trained weights, or dataset useful in your research, please cite our paper:
 
 ```bibtex
-@article{Author2026OrthogonalINR,
+@article{yu2026orthogonal,
   title   = {Orthogonal implicit neural representation for sparse-slice 3D FIB-SEM reconstruction with SDF-based segmentation},
-  author  = {First Author and Second Author and Third Author},
-  journal = {npj Computational Materials (Under Review)},
-  year    = {2026}
+  author  = {Yu, Senhao and Fei, Ben and Chen, Yan and Zhou, Chuan and Yu, Yixiao and Sun, Baoli and Shao, Xiaohong and Ouyang, Wanli and Wang, Zhihui},
+  journal = {npj Computational Materials},
+  year    = {2026},
+  note    = {Under Review}
 }
 ```
 

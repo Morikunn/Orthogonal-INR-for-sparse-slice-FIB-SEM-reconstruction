@@ -192,7 +192,7 @@ If you find this code, pre-trained weights, or dataset useful in your research, 
 @article{yu2026orthogonal,
   title   = {Orthogonal implicit neural representation for sparse-slice 3D FIB-SEM reconstruction with SDF-based segmentation},
   author  = {Yu, Senhao and Fei, Ben and Chen, Yan and Zhou, Chuan and Yu, Yixiao and Sun, Baoli and Shao, Xiaohong and Ouyang, Wanli and Wang, Zhihui},
-  journal = {npj Computational Materials},
+  journal = {Nature Communications},
   year    = {2026},
   note    = {Under Review}
 }
